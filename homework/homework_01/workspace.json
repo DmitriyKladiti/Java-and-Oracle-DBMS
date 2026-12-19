@@ -1,0 +1,303 @@
+{
+  "workType": "homework",
+  "releaseId": "Y0JV9Y",
+  "student": "Кладити Дмитрий",
+  "group": "11/1-РПО-26/1",
+  "version": "The Grid Edition 3.0.0 · 1.0 · Y0JV9Y",
+  "startedAt": "2026-12-14T11:56:30.349399062Z",
+  "updatedAt": "2026-12-19T12:35:06.164819392Z",
+  "tasks": {
+    "1": {
+      "code": "import java.util.Scanner;\ninterface Diagnosable {    \n    public int diagnosticCost(); \n}\nclass ComputerRequest implements Diagnosable {\n    private final int minutes;\n    private final int rate;\n    \n    ComputerRequest(int minutes, int rate){\n        this.minutes = minutes;\n        this.rate = rate;\n    }\n    \n    @Override\n    public int diagnosticCost() {\n        return this.minutes * this.rate;\n    }\n}\npublic class Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int minutes = in.nextInt();\n        int rate = in.nextInt();\n        ComputerRequest compReq = new ComputerRequest(minutes, rate);\n        System.out.print(compReq.diagnosticCost());\n    }\n}\n",
+      "result": {
+        "status": "passed",
+        "message": "Все проверки задания пройдены.",
+        "codeHash": "a5e82431a1b8d217bba63f53d0b55cd528a29617c74cb22f290255bd9a53430c",
+        "compiler": "rinzler",
+        "standard": "Java 25",
+        "compilation": "",
+        "cases": [
+          {
+            "name": "Пример",
+            "input": "30 12\n",
+            "expected": "360\n",
+            "actual": "360",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 1056,
+            "message": "Проверка задания пройдена."
+          },
+          {
+            "name": "Нулевая длительность",
+            "input": "0 50\n",
+            "expected": "0\n",
+            "actual": "0",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 1045,
+            "message": "Проверка задания пройдена."
+          },
+          {
+            "name": "Максимальные значения",
+            "input": "240 100\n",
+            "expected": "24000\n",
+            "actual": "24000",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 1054,
+            "message": "Проверка задания пройдена."
+          },
+          {
+            "name": "Одна минута",
+            "input": "1 1\n",
+            "expected": "1\n",
+            "actual": "1",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 1260,
+            "message": "Проверка задания пройдена."
+          }
+        ],
+        "durationMs": 4417,
+        "checkedAt": "2026-12-14T12:35:26.937747385Z"
+      },
+      "updatedAt": "2026-12-14T12:35:31.35535996Z"
+    },
+    "2": {
+      "code": "import java.util.Scanner;\ninterface Estimable {\n    int estimateMinutes();\n}\nclass ComputerRequest implements Estimable {\n    private int units;\n    \n    ComputerRequest(int units) {\n        this.units = units;\n    }\n    \n    @Override\n    public int estimateMinutes(){\n        return 10 + 3 * units;\n    }\n}\nclass PrinterRequest implements Estimable {\n    private int units;\n    \n    PrinterRequest(int units) {\n        this.units = units;\n    }\n    \n    @Override\n    public int estimateMinutes() {\n        return 5 + 2 * units;    \n    }\n}\npublic class Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        Estimable[] requests = new Estimable[n];\n        for (int i = 0; i \u003c n; i++) {\n            String type = in.next();\n            int units = in.nextInt();\n            if (\"C\".equals(type)) {\n                requests[i] = new ComputerRequest(units);\n                System.out.println(requests[i].estimateMinutes());\n            }\n            if (\"P\".equals(type)) {\n                requests[i] = new PrinterRequest(units);\n                System.out.println(requests[i].estimateMinutes());\n            }\n        }\n        int total = 0;\n        for(Estimable request : requests) {\n            total += request.estimateMinutes();\n        }\n        System.out.println(\"TOTAL=\" + total);\n    }\n}\n",
+      "result": {
+        "status": "passed",
+        "message": "Все проверки задания пройдены.",
+        "codeHash": "b0778ea2de67d9f9a6580914516e1849b69675262af75af22889b64b891b77bb",
+        "compiler": "rinzler",
+        "standard": "Java 25",
+        "compilation": "",
+        "cases": [
+          {
+            "name": "Пример",
+            "input": "3 C 4 P 7 C 0\n",
+            "expected": "22\n19\n10\nTOTAL=51\n",
+            "actual": "22\n19\n10\nTOTAL=51\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 1264,
+            "message": "Проверка задания пройдена."
+          },
+          {
+            "name": "Одна заявка",
+            "input": "1 P 0\n",
+            "expected": "5\nTOTAL=5\n",
+            "actual": "5\nTOTAL=5\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 1053,
+            "message": "Проверка задания пройдена."
+          },
+          {
+            "name": "Верхняя граница",
+            "input": "2 C 100 P 100\n",
+            "expected": "310\n205\nTOTAL=515\n",
+            "actual": "310\n205\nTOTAL=515\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 1050,
+            "message": "Проверка задания пройдена."
+          },
+          {
+            "name": "Повторяющийся тип",
+            "input": "3 P 1 P 1 P 2\n",
+            "expected": "7\n7\n9\nTOTAL=23\n",
+            "actual": "7\n7\n9\nTOTAL=23\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 1049,
+            "message": "Проверка задания пройдена."
+          },
+          {
+            "name": "Смешанная очередь",
+            "input": "4 P 0 C 1 P 10 C 20\n",
+            "expected": "5\n13\n25\n70\nTOTAL=113\n",
+            "actual": "5\n13\n25\n70\nTOTAL=113\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 1259,
+            "message": "Проверка задания пройдена."
+          }
+        ],
+        "durationMs": 5677,
+        "checkedAt": "2026-12-19T11:38:55.969627035Z"
+      },
+      "updatedAt": "2026-12-19T11:39:01.64778374Z"
+    },
+    "3": {
+      "code": "import java.util.Scanner;\ninterface Diagnosable {\n    String diagnose();\n}\ninterface ClosableRequest {\n    void close();\n    String status();\n}\nclass PrinterRequest implements Diagnosable, ClosableRequest {\n    private final int id;\n    private final int severity;\n    private String status = \"NEW\";\n    \n    PrinterRequest(int id, int severity) {\n        this.id = id;\n        this.severity = severity;\n    }\n    \n    @Override\n    public String diagnose(){\n        return switch (severity) {\n            case 0, 1, 2, 3 -\u003e \"OK\";\n            case 4, 5, 6, 7 -\u003e \"WARNING\";\n            case 8, 9, 10 -\u003e \"CRITICAL\";\n            default -\u003e \"??? - \" + severity;\n        };\n    }\n    \n    @Override \n    public void close() {\n        this.status = \"DONE\";\n    }\n    \n    @Override\n    public String status(){\n        return this.status;\n    }\n    \n    public int getId() {\n        return this.id;\n    }\n    \n}\npublic class Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int id = in.nextInt();\n        int severity = in.nextInt();\n        int closeFlag = in.nextInt();\n        PrinterRequest PrR = new PrinterRequest(id, severity);\n        System.out.println(\"ID=\" + PrR.getId());\n        System.out.println(\"DIAG=\" + PrR.diagnose());\n        if (closeFlag == 1) PrR.close(); \n        System.out.println(\"STATUS=\" + PrR.status());\n    }\n}\n",
+      "result": {
+        "status": "passed",
+        "message": "Все проверки задания пройдены.",
+        "codeHash": "41f17be7decb2c7d120805638adc43da532321d69a3879621c82f0a21402b756",
+        "compiler": "rinzler",
+        "standard": "Java 25",
+        "compilation": "",
+        "cases": [
+          {
+            "name": "Пример",
+            "input": "42 5 1\n",
+            "expected": "ID=42\nDIAG=WARNING\nSTATUS=DONE\n",
+            "actual": "ID=42\nDIAG=WARNING\nSTATUS=DONE\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 1256,
+            "message": "Проверка задания пройдена."
+          },
+          {
+            "name": "Граница OK",
+            "input": "1 3 0\n",
+            "expected": "ID=1\nDIAG=OK\nSTATUS=NEW\n",
+            "actual": "ID=1\nDIAG=OK\nSTATUS=NEW\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 1050,
+            "message": "Проверка задания пройдена."
+          },
+          {
+            "name": "Начало WARNING",
+            "input": "15 4 0\n",
+            "expected": "ID=15\nDIAG=WARNING\nSTATUS=NEW\n",
+            "actual": "ID=15\nDIAG=WARNING\nSTATUS=NEW\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 1054,
+            "message": "Проверка задания пройдена."
+          },
+          {
+            "name": "Начало CRITICAL",
+            "input": "99 8 1\n",
+            "expected": "ID=99\nDIAG=CRITICAL\nSTATUS=DONE\n",
+            "actual": "ID=99\nDIAG=CRITICAL\nSTATUS=DONE\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 1252,
+            "message": "Проверка задания пройдена."
+          },
+          {
+            "name": "Максимальные значения",
+            "input": "9999 10 0\n",
+            "expected": "ID=9999\nDIAG=CRITICAL\nSTATUS=NEW\n",
+            "actual": "ID=9999\nDIAG=CRITICAL\nSTATUS=NEW\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 1048,
+            "message": "Проверка задания пройдена."
+          }
+        ],
+        "durationMs": 5662,
+        "checkedAt": "2026-12-19T10:43:54.029031377Z"
+      },
+      "updatedAt": "2026-12-19T10:43:59.692358682Z"
+    },
+    "4": {
+      "code": "import java.util.Scanner;\nabstract class Request {\n    private final int id;\n    \n    Request(int id) {\n        this.id = id;\n    }\n    \n    int getId() {\n        return id;\n    }\n    \n}\ninterface Billable {\n    int cost();\n    int requestId();\n    \n    default String report() {\n        return \"ID=\" + requestId() + \";COST=\" + cost();\n    }\n}\nclass ComputerRequest extends Request implements Billable {\n    private final int units;\n    \n    ComputerRequest(int id, int units) {\n        super(id);\n        this.units = units;\n    }\n    \n    @Override\n    public int cost() {\n        return 100 + 20 * units;\n    }\n    \n    @Override\n    public int requestId() {\n        return getId();\n    }\n    \n}\nclass PrinterRequest extends Request implements Billable {\n    private final int units;\n    \n    PrinterRequest(int id, int units) {\n        super(id);\n        this.units = units;\n    }\n    \n    @Override\n    public int cost() {\n        return 80 + 10 * units;\n    }\n    \n    @Override\n    public int requestId() {\n        return getId();\n    }\n    \n}\npublic class Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        Billable[] requests = new Billable[n];\n        \n        for(int i = 0; i \u003c n ; ++i) {\n            String type = in.next();\n            int id = in.nextInt();\n            int units = in.nextInt();\n            \n            if(\"C\".equals(type)) {\n                requests[i] = new ComputerRequest(id, units);\n                System.out.println(requests[i].report());\n            }\n            if(\"P\".equals(type)) {\n                requests[i] = new PrinterRequest(id, units);\n                System.out.println(requests[i].report());\n            }\n        } \n        \n        int total = 0;\n        for(Billable req: requests) {\n            total += req.cost();\n        }\n        System.out.println(\"TOTAL=\" + total);        \n        \n    }\n}\n",
+      "result": {
+        "status": "passed",
+        "message": "Все проверки задания пройдены.",
+        "codeHash": "c4f6dfe1b66c112b04f14479f2ef8424ecfe4dc96bbdaae8e369782d852c1076",
+        "compiler": "rinzler",
+        "standard": "Java 25",
+        "compilation": "",
+        "cases": [
+          {
+            "name": "Пример",
+            "input": "3\nC 42 4\nP 17 2\nC 9 0\n",
+            "expected": "ID=42;COST=180\nID=17;COST=100\nID=9;COST=100\nTOTAL=380\n",
+            "actual": "ID=42;COST=180\nID=17;COST=100\nID=9;COST=100\nTOTAL=380\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 1060,
+            "message": "Проверка задания пройдена."
+          },
+          {
+            "name": "Одна заявка",
+            "input": "1 P 1 0\n",
+            "expected": "ID=1;COST=80\nTOTAL=80\n",
+            "actual": "ID=1;COST=80\nTOTAL=80\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 1051,
+            "message": "Проверка задания пройдена."
+          },
+          {
+            "name": "Верхняя граница",
+            "input": "2 C 9999 100 P 9998 100\n",
+            "expected": "ID=9999;COST=2100\nID=9998;COST=1080\nTOTAL=3180\n",
+            "actual": "ID=9999;COST=2100\nID=9998;COST=1080\nTOTAL=3180\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 1249,
+            "message": "Проверка задания пройдена."
+          },
+          {
+            "name": "Порядок ввода",
+            "input": "3 P 8 1 C 2 1 P 5 3\n",
+            "expected": "ID=8;COST=90\nID=2;COST=120\nID=5;COST=110\nTOTAL=320\n",
+            "actual": "ID=8;COST=90\nID=2;COST=120\nID=5;COST=110\nTOTAL=320\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 1050,
+            "message": "Проверка задания пройдена."
+          },
+          {
+            "name": "Максимальный размер очереди",
+            "input": "20 C 1 100 C 2 100 C 3 100 C 4 100 C 5 100 C 6 100 C 7 100 C 8 100 C 9 100 C 10 100 C 11 100 C 12 100 C 13 100 C 14 100 C 15 100 C 16 100 C 17 100 C 18 100 C 19 100 C 20 100\n",
+            "expected": "ID=1;COST=2100\nID=2;COST=2100\nID=3;COST=2100\nID=4;COST=2100\nID=5;COST=2100\nID=6;COST=2100\nID=7;COST=2100\nID=8;COST=2100\nID=9;COST=2100\nID=10;COST=2100\nID=11;COST=2100\nID=12;COST=2100\nID=13;COST=2100\nID=14;COST=2100\nID=15;COST=2100\nID=16;COST=2100\nID=17;COST=2100\nID=18;COST=2100\nID=19;COST=2100\nID=20;COST=2100\nTOTAL=42000\n",
+            "actual": "ID=1;COST=2100\nID=2;COST=2100\nID=3;COST=2100\nID=4;COST=2100\nID=5;COST=2100\nID=6;COST=2100\nID=7;COST=2100\nID=8;COST=2100\nID=9;COST=2100\nID=10;COST=2100\nID=11;COST=2100\nID=12;COST=2100\nID=13;COST=2100\nID=14;COST=2100\nID=15;COST=2100\nID=16;COST=2100\nID=17;COST=2100\nID=18;COST=2100\nID=19;COST=2100\nID=20;COST=2100\nTOTAL=42000\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 1251,
+            "message": "Проверка задания пройдена."
+          }
+        ],
+        "durationMs": 5662,
+        "checkedAt": "2026-12-19T12:35:00.502096188Z"
+      },
+      "updatedAt": "2026-12-19T12:35:06.164818982Z"
+    }
+  }
+}
